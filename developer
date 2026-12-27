@@ -1,1 +1,63 @@
 
+students = {}
+
+def add_student():
+    roll = input("Enter Roll Number: ")
+    name = input("Enter Student Name: ")
+    marks = float(input("Enter Marks: "))
+
+    students[roll] = {
+        "name": name,
+        "marks": marks
+    }
+
+    print("Student Added Successfully!")
+
+def display_students():
+    if not students:
+        print("No student records found")
+    else:
+        for roll, details in students.items():
+            print("\nRoll Number:", roll)
+            print("Name:", details["name"])
+            print("Marks:", details["marks"])
+
+def search_student():
+    roll = input("Enter Roll Number: ")
+
+    if roll in students:
+        print(students[roll])
+    else:
+        print("Student Not Found")
+
+def delete_student():
+    roll = input("Enter Roll Number: ")
+
+    if roll in students:
+        del students[roll]
+        print("Student Deleted Successfully")
+    else:
+        print("Student Not Found")
+
+while True:
+    print("\n===== STUDENT MANAGEMENT =====")
+    print("1. Add Student")
+    print("2. Display Students")
+    print("3. Search Student")
+    print("4. Delete Student")
+    print("5. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        display_students()
+    elif choice == "3":
+        search_student()
+    elif choice == "4":
+        delete_student()
+    elif choice == "5":
+        break
+    else:
+        print("Invalid Choice")
